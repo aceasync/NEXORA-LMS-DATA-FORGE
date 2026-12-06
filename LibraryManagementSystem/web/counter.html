@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter – NEXORA</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="counter">
+  <!-- The sidebar is inserted here by app.js -->
+  <main class="main">
+    <header class="page-head">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div><p class="crumb">NEXORA / Counter</p><h1>Counter</h1></div>
+      <div class="head-date" id="libDate"></div>
+    </header>
+
+    <section class="content">
+      <div class="grid-2 grid-counter">
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><div><p class="eyebrow-dark">Check out</p><h3>Lend a book</h3></div></div>
+            <form id="checkoutForm" class="form-grid">
+              <label>Borrower<select name="borrower" id="coBorrower" required></select></label>
+              <label>Book<select name="book" id="coBook" required></select></label>
+              <label>Loan period
+                <select name="days" id="coDays">
+                  <option value="7" selected>7 days</option>
+                  <option value="14">14 days</option>
+                  <option value="21">21 days</option>
+                </select>
+              </label>
+              <button class="btn btn-primary" type="submit">Check out book</button>
+              <p id="coMsg" class="form-msg" hidden></p>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><p class="eyebrow-dark">Queue</p><h3>Waitlist</h3></div></div>
+            <form id="waitForm" class="form-grid">
+              <label>Book with no copies left<select name="book" id="wlBook" required></select></label>
+              <label>Borrower<select name="borrower" id="wlBorrower" required></select></label>
+              <button class="btn btn-ghost" type="submit">Join waitlist</button>
+              <p id="wlMsg" class="form-msg" hidden></p>
+            </form>
+            <div class="mt" id="waitLists"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><p class="eyebrow-dark">Return</p><h3>Books currently out</h3></div>
+            <div class="btn-row"><span class="count-line" id="outCount"></span><button class="btn btn-ghost btn-sm" id="undoBtn">Undo last action</button></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Book &amp; borrower</th><th>Due</th><th>Status</th><th></th></tr></thead>
+              <tbody id="outBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

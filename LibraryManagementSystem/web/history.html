@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History – NEXORA</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="history">
+  <!-- The sidebar is inserted here by app.js -->
+  <main class="main">
+    <header class="page-head">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div><p class="crumb">NEXORA / History</p><h1>History</h1></div>
+      <div class="head-date" id="libDate"></div>
+    </header>
+
+    <section class="content">
+      <div class="card">
+        <div class="toolbar">
+          <input id="histSearch" type="search" placeholder="Search by book, borrower or ISBN…">
+          <select id="histStatus" aria-label="Status">
+            <option value="">All statuses</option>
+            <option>Borrowed</option>
+            <option>Overdue</option>
+            <option>Returned</option>
+          </select>
+        </div>
+        <p class="count-line" id="histCount"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Book</th><th>Borrower</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Fine</th><th>Status</th></tr></thead>
+            <tbody id="histBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

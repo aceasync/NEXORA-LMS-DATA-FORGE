@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – NEXORA</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+  <!-- The sidebar is inserted here by app.js -->
+  <main class="main">
+    <header class="page-head">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div><p class="crumb">NEXORA / Dashboard</p><h1>Dashboard</h1></div>
+      <div class="head-date" id="libDate"></div>
+    </header>
+
+    <section class="content">
+      <div class="welcome">
+        <p class="eyebrow" id="todayLabel"></p>
+        <h2 id="greeting"></h2>
+        <p id="welcomeSub"></p>
+        <a class="btn btn-white" href="counter.html">Open the counter →</a>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div><p class="eyebrow-dark">Recent</p><h3>Latest activity</h3></div>
+            <a class="link" href="history.html">View all →</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Book &amp; borrower</th><th>Borrowed</th><th>Status</th></tr></thead>
+              <tbody id="recentBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><p class="eyebrow-dark">Service queue</p><h3>Due soon</h3></div>
+            <a class="link" href="counter.html">Counter →</a>
+          </div>
+          <div id="dueList"></div>
+        </div>
+      </div>
+
+      <div class="grid-2 grid-even" style="margin-top:24px">
+        <div class="card">
+          <div class="card-head"><div><p class="eyebrow-dark">Max heap</p><h3>Overdue ranking</h3></div></div>
+          <div id="overdueList"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><p class="eyebrow-dark">Max heap</p><h3>Most borrowed</h3></div></div>
+          <div id="topList"></div>
+        </div>
+      </div>
+
+      <div class="grid-2 grid-even" style="margin-top:24px">
+        <div class="card">
+          <div class="card-head"><div><p class="eyebrow-dark">Data structures &amp; database</p><h3>Under the hood</h3></div></div>
+          <dl class="kv" id="hood"></dl>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><p class="eyebrow-dark">Demonstration</p><h3>Skip ahead in time</h3></div></div>
+          <p class="count-line" style="font-size:0.9rem">Move the library date forward to create overdue loans and see the fines and the overdue ranking.</p>
+          <div class="btn-row mt">
+            <button class="btn btn-ghost" data-advance="7">+7 days</button>
+            <button class="btn btn-ghost" data-advance="14">+14 days</button>
+            <button class="btn btn-ghost" data-advance="30">+30 days</button>
+            <button class="btn btn-primary" id="resetDate">Back to today</button>
+          </div>
+          <p class="note" id="dateNote"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

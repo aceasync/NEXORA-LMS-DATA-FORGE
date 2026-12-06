@@ -1,0 +1,13 @@
+# Eclipse build output
+bin/
+*.class
+
+# SQLite database files are created on each computer when the program runs
+data/
+*.db
+*.db-journal
+
+# Editor folders
+.vscode/
+.settings/
+.DS_Store

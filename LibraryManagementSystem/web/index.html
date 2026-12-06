@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA – Your campus library, reimagined</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="landing">
+
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"><img src="images/logo.png" alt="Nexora logo"></span><span>NEX<b>ORA</b></span></a>
+    <nav class="site-nav">
+      <a href="#discover">Discover</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="site-actions">
+      <a class="btn btn-primary" id="navLogin" href="auth.html">Librarian log in</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Your one-stop library, reimagined</p>
+        <h1>Knowledge is closer<br>than you think.</h1>
+        <p class="lead">Manage the catalog, the circulation counter and every borrowing record—all in one thoughtful space for the librarian.</p>
+
+        <form class="search-box" id="heroSearch">
+          <input id="heroQuery" type="search" placeholder="Search by title, author, subject or ISBN" aria-label="Search the library">
+          <button class="btn btn-primary" type="submit">Search library</button>
+        </form>
+        <p class="hero-meta"><span id="heroCount" style="margin-left:0">—</span>•<span id="heroHours">—</span></p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="book book-a"><small>Updated edition</small><strong>Cosmic<br>Notes</strong><small>A. Author</small></div>
+        <div class="book book-b"><small>Handbook</small><strong>Clean<br>Craft</strong><small>Software series</small></div>
+        <div class="book book-c"><small>A memoir</small><strong>Learning<br>to Climb</strong><small>B. Writer</small></div>
+        <div class="ready-card"><span class="tick">✓</span><div><b>Ready when you are</b><small id="readyNote">Books available nearby</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="discover">
+    <p class="eyebrow" style="color:var(--blue)">Discover</p>
+    <h2>Everything you need to study well</h2>
+    <p>Browse the catalog, see what's on the shelf right now, and track every book that goes out.</p>
+    <div class="cards-3">
+      <div class="feature"><div class="ico">🔎</div><h3>Smart catalog search</h3><p>Find books by title, author, category or ISBN, and see live availability for every copy.</p></div>
+      <div class="feature"><div class="ico">📘</div><h3>Borrow with ease</h3><p>Check books out and return them at the counter in seconds, with due dates tracked for you.</p></div>
+      <div class="feature"><div class="ico">🕘</div><h3>Complete history</h3><p>Every loan is recorded, so you can see who borrowed what, what's still due and what is overdue.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <p class="eyebrow" style="color:var(--blue)">Services</p>
+    <h2>Built for the librarian's desk</h2>
+    <div class="cards-3">
+      <div class="feature"><div class="ico">📚</div><h3>Catalog &amp; inventory</h3><p>Add, edit and remove books, grouped by category and tracked by ISBN, with total and available copies.</p></div>
+      <div class="feature"><div class="ico">🔁</div><h3>Circulation counter</h3><p>Lend and receive books, keep a first-come waitlist for popular titles, and compute fines for late returns.</p></div>
+      <div class="feature"><div class="ico">📊</div><h3>Records &amp; reports</h3><p>Borrower records, the full borrowing history and an overdue list ranked by how late each loan is.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <p class="eyebrow" style="color:var(--blue)">About</p>
+    <h2>A library that fits the way you learn</h2>
+    <p>NEXORA is a library management system for a single branch: one place for the catalog, borrowers, the circulation counter and the full borrowing history. All records are saved in a SQLite database.</p>
+    <p style="margin-top:20px"><a class="btn btn-primary" href="auth.html">Sign in to the desk</a></p>
+  </section>
+
+  <footer class="site-footer">© <span id="yr"></span> NEXORA · Learn deeply. Discover freely.</footer>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books – NEXORA</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="books">
+  <!-- The sidebar is inserted here by app.js -->
+  <main class="main">
+    <header class="page-head">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div><p class="crumb">NEXORA / Books</p><h1>Books</h1></div>
+      <div class="head-date" id="libDate"></div>
+    </header>
+
+    <section class="content">
+      <div class="card">
+        <div class="toolbar">
+          <input id="bookSearch" type="search" placeholder="Search by ISBN, title or author…">
+          <select id="bookCat" aria-label="Category"></select>
+          <select id="bookSort" aria-label="Sort">
+            <option value="">Inventory order</option>
+            <option value="title">Title A–Z</option>
+            <option value="author">Author A–Z</option>
+            <option value="category">Category</option>
+            <option value="isbn">ISBN</option>
+            <option value="popularity">Most borrowed</option>
+            <option value="available">Most available</option>
+          </select>
+          <button class="btn btn-primary" id="addBook">+ Add book</button>
+        </div>
+        <p class="count-line" id="bookCount"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Book</th><th>ISBN / Code</th><th>Category</th><th>Availability</th><th></th></tr></thead>
+            <tbody id="bookBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

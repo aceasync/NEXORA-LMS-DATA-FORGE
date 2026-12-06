@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borrowers – NEXORA</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="borrowers">
+  <!-- The sidebar is inserted here by app.js -->
+  <main class="main">
+    <header class="page-head">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div><p class="crumb">NEXORA / Borrowers</p><h1>Borrowers</h1></div>
+      <div class="head-date" id="libDate"></div>
+    </header>
+
+    <section class="content">
+      <div class="card">
+        <div class="toolbar">
+          <input id="personSearch" type="search" placeholder="Search by name, email or ID…">
+          <select id="personType" aria-label="Type">
+            <option value="">All types</option>
+            <option>Student</option>
+            <option>Professor</option>
+            <option>Guest</option>
+          </select>
+          <button class="btn btn-primary" id="addPerson">+ Add borrower</button>
+        </div>
+        <p class="count-line" id="personCount"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Borrower</th><th>Type</th><th>Loans</th><th></th></tr></thead>
+            <tbody id="personBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

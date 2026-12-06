@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Librarian sign in – NEXORA</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="auth">
+  <div class="auth">
+
+    <aside class="auth-side">
+	  <div class="auth-top" style="display:flex; flex-direction:column; align-items:flex-start; gap:14px;">
+		<a class="brand" href="index.html"><span class="brand-mark"><img src="images/logo.png" alt="Nexora logo"></span><span>NEX<b>ORA</b></span></a>
+		<a class="back" href="index.html" style="display:block;">← Back to home</a>
+	  </div>
+      <blockquote>A library is not a luxury, but one of the necessities of life.
+        <cite>— Henry Ward Beecher</cite>
+      </blockquote>
+      <p class="tagline">Learn deeply. Discover freely.</p>
+    </aside>
+
+    <main class="auth-main">
+      <section id="loginPane">
+        <p class="eyebrow">Librarian access</p>
+        <h1>Sign in.</h1>
+        <p class="sub">The librarian runs the whole system: books, borrowers and the counter.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field"><label>Email<input name="email" type="email" placeholder="name@library.edu" autocomplete="username"></label></div>
+          <div class="field"><label>Password<input name="password" type="password" placeholder="Your password" autocomplete="current-password"></label></div>
+
+          <p class="form-error" id="loginError" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit" style="margin-top:12px">Sign in →</button>
+        </form>
+        <p class="demo-note"><b>Demo account:</b> librarian@library.edu / librarian123</p>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
