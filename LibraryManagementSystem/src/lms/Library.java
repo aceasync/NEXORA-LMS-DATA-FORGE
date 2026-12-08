@@ -18,7 +18,7 @@ import lms.model.Book;
 import lms.model.BorrowRecord;
 import lms.model.Borrower;
 
-/**
+/*
  * Core library logic. Each field shows which data structure powers which feature.
  * Invalid operations throw IllegalArgumentException / IllegalStateException
  * with a user-friendly message; the menu (Main) prints it.
@@ -103,7 +103,7 @@ public class Library {
         }
     }
 
-    // ======================================================== BOOKS
+    // ==== BOOKS
     public Book addBook(String isbn, String title, String author, String category, int copies) {
     	isbn = normIsbn(isbn);
         if (isbn.isEmpty()) isbn = nextLibraryCode();      // a book with no ISBN gets a library code such as NX-00001
@@ -152,7 +152,7 @@ public class Library {
         undoStack.clear();                              // old undo steps may point at this book
     }
 
-    // ======================================================== SEARCH & SORT
+    // =====SEARCH & SORT
     /** O(1) average via hash table. Returns null if missing. */
     public Book findByIsbn(String isbn) { return isbnIndex.get(normIsbn(isbn)); }
 
@@ -213,7 +213,7 @@ public class Library {
 
     public DynamicArray<Book> allBooks() { return inventory.copy(); }
 
-    // ======================================================== BORROWERS
+    // ====BORROWERS
     /** Console shortcut: a borrower with no email yet, listed as a Student. */
     public Borrower registerBorrower(String name, String email) { return registerBorrower(name, email, "Student"); }
 
@@ -281,7 +281,7 @@ public class Library {
         return e;
     }
 
-    // ======================================================== BORROW / RETURN
+    // ===== BORROW / RETURN
     public BorrowRecord borrowBook(String isbn, String borrowerId) { return borrowBook(isbn, borrowerId, LOAN_DAYS); }
 
     public BorrowRecord borrowBook(String isbn, String borrowerId, int days) {
@@ -410,7 +410,7 @@ public class Library {
         return false;
     }
 
-    // ======================================================== REPORTS
+    // ====REPORTS
     public LinkedList<BorrowRecord> fullHistory() { return history; }
 
     /** Max-heap keyed on days overdue: the worst offender comes out first. */
@@ -431,7 +431,7 @@ public class Library {
         return out;
     }
 
-    // ======================================================== STATS / DATE (demo helpers)
+    // ===== STATS / DATE (demo helpers)
     /** The library's current date: the real date plus any days skipped with the demo buttons. */
     public LocalDate today() { return LocalDate.now().plusDays(dayOffset); }
     public void advanceDays(int days) {
@@ -460,7 +460,7 @@ public class Library {
     public int hashLongestChain() { return isbnIndex.longestChain(); }
     public int treeHeight() { return titleIndex.height(); }
 
-    // ======================================================== helpers
+    // ==== helpers
     private BorrowRecord activeLoan(Borrower br, String isbn) {
         for (BorrowRecord r : br.getHistory()) if (r.isActive() && r.getIsbn().equals(isbn)) return r;
         return null;
